@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Cinema • שרון — עכשיו בקולנוע{% endblock %}
+{% block content %}
+<section class="movies-section" aria-labelledby="section-title">
+  <h1 id="section-title" class="visually-hidden">סרטים עכשיו בקולנוע</h1>
+
+  {% if movies and movies|length %}
+  <div class="movies-grid">
+    {% for m in movies %}
+    <article class="movie-card">
+      <a class="poster" href="{{ url_for('movie_detail', movie_id=m.id) }}">
+        {% if m.poster_path %}
+        <img
+          loading="{{ 'eager' if loop.index0 < 4 else 'lazy' }}"
+          {% if loop.index0 < 2 %}fetchpriority="high"{% endif %}
+          decoding="async"
+          src="https://image.tmdb.org/t/p/w342{{ m.poster_path }}"
+          srcset="
+            https://image.tmdb.org/t/p/w185{{ m.poster_path }} 185w,
+            https://image.tmdb.org/t/p/w342{{ m.poster_path }} 342w,
+            https://image.tmdb.org/t/p/w500{{ m.poster_path }} 500w"
+          sizes="(max-width: 600px) 45vw, (max-width: 1200px) 30vw, 220px"
+          alt="פוסטר: {{ m.title }}" width="342" height="513">
+        {% else %}
+        <div class="poster-skeleton" aria-hidden="true"></div>
+        {% endif %}
+      </a>
+      <div class="card-body">
+        <h2 class="card-title"><a href="{{ url_for('movie_detail', movie_id=m.id) }}">{{ m.title }}</a></h2>
+        <div class="card-meta">
+          <span class="year" dir="ltr">{{ (m.release_date or '—')[:4] }}</span>
+          <span class="rating">⭐ {{ (m.vote_average or 0)|round(1) }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">אין כרגע תוצאות. נסה שוב מאוחר יותר.</p>
+  {% endif %}
+
+  {% if movies %}
+  <script>window.__MOVIES__={{ movies|tojson|safe }};</script>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — Cinema • שרון{% endblock %}
+{% block content %}
+<article class="movie-detail">
+  <div class="movie-hero">
+    <div class="poster-col">
+      {% if movie.poster_path %}
+      <img class="movie-poster-large"
+           loading="eager" fetchpriority="high" decoding="async"
+           src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+           srcset="
+             https://image.tmdb.org/t/p/w342{{ movie.poster_path }} 342w,
+             https://image.tmdb.org/t/p/w500{{ movie.poster_path }} 500w,
+             https://image.tmdb.org/t/p/w780{{ movie.poster_path }} 780w"
+           sizes="(max-width: 768px) 100vw, 300px"
+           alt="פוסטר: {{ movie.title }}">
+      {% else %}
+      <div class="poster-skeleton" style="height:450px"></div>
+      {% endif %}
+    </div>
+    <div class="info-col">
+      <h1 class="movie-title">{{ movie.title }}</h1>
+      <div class="movie-meta">
+        <span class="year" dir="ltr">{{ (movie.release_date or '')[:4] }}</span>
+        {% if movie.runtime %}<span class="runtime">{{ movie.runtime }} דקות</span>{% endif %}
+        <span class="rating">⭐ {{ (movie.vote_average or 0)|round(1) }}/10</span>
+      </div>
+      {% if movie.genres %}
+      <div class="genres">
+        {% for g in movie.genres %}<span class="genre-tag">{{ g.name }}</span>{% endfor %}
+      </div>
+      {% endif %}
+      {% if movie.overview %}
+      <div class="movie-overview"><h2 class="visually-hidden">תקציר</h2><p>{{ movie.overview }}</p></div>
+      {% endif %}
+      {% if movie.tagline %}<p class="tagline"><em>"{{ movie.tagline }}"</em></p>{% endif %}
+    </div>
+  </div>
+
+  {% if credits and credits.cast %}
+  <section class="cast">
+    <h2>שחקנים ראשיים</h2>
+    <div class="cast-grid">
+      {% for p in credits.cast[:12] %}
+      <div class="cast-card">
+        {% if p.profile_path %}
+        <img src="https://image.tmdb.org/t/p/w185{{ p.profile_path }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+        {% else %}
+        <div class="cast-skeleton"></div>
+        {% endif %}
+        <div class="cast-info">
+          <strong>{{ p.name }}</strong>
+          <span class="muted">{{ p.character }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

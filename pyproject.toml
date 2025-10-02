@@ -1,0 +1,19 @@
+ [project]
+name = "cinema-sharon"
+version = "1.0.0"
+description = "Cinema • Sharon — TMDB Flask app (RTL, fast, hardened)"
+requires-python = ">=3.10"
+dependencies = [
+  "flask==3.0.3",
+  "requests==2.32.3",
+  "urllib3==2.2.2",
+  "fla==1.15",     # דחיסה (gzip/br) לשיפור LCP/TTFB
+  "Flask-Caching==2.3.0",     # קאשינג צד שרת (TTL קצר) נגד rate limits/latency
+  "gunicorn==22.0.0"          # WSGI יציב
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.2", "pytest-flask==1.3.0", "black==24.8.0", "flake8==7.1.1"]
+
+[tool.uv]
+# לא חובה להתקין dev deps, שמרתי כרפרנס

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Cinema • שרון — סרטים עכשיו בקולנוע (TMDB), מהיר, RTL ונגיש." />
+  <meta name="theme-color" content="#0D253F" />
+  <title>{% block title %}Cinema • שרון — עכשיו בקולנוע{% endblock %}</title>
+
+  <!-- Perf -->
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://api.themoviedb.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ versioned_url_for('static', filename='css/style.css') }}">
+
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+</head>
+<body>
+  <a href="#main" class="skip-link">דלג לתוכן</a>
+
+  <header class="brand-header" role="banner">
+    <p class="brand-name" role="heading" aria-level="1">
+      <a href="{{ url_for('home') }}" class="brand-link">
+        <span class="brand-en" dir="ltr">Cinema</span><span class="brand-sep">•</span>שרון
+      </a>
+    </p>
+    <p class="brand-sub">סרטים עכשיו בקולנוע – בסגנון TMDB / Rotten</p>
+  </header>
+
+  <main id="main" class="main" role="main" aria-label="תוכן ראשי">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>© {{ 2025 }} Cinema • שרון — נתונים באדיבות TMDB.</p>
+  </footer>
+
+  <script src="{{ versioned_url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}שגיאה {{ error_code }} — Cinema • שרון{% endblock %}
+{% block content %}
+<div class="error-page">
+  <h1>{{ error_code }}</h1>
+  <p>{{ error_message }}</p>
+  <p><a href="{{ url_for('home') }}">חזרה לדף הבית</a></p>
+</div>
+{% endblock %}
